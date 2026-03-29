@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Getting Started with LactCurveModels</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Getting Started with LactCurveModels</h1>
+
+
+
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p><strong>LactCurveModels</strong> is an R package for fitting
+nonlinear lactation curve models to daily milk yield records from dairy
+animals. The package fits up to 20 published models simultaneously,
+evaluates each model using six goodness-of-fit metrics, and produces
+publication-ready diagnostic figures and summary tables — all in a
+single function call.</p>
+<p>Key features:</p>
+<ul>
+<li>Fits 20 nonlinear lactation curve models spanning four mathematical
+families</li>
+<li>Supports batch processing of multiple animals from a single CSV
+file</li>
+<li>Produces 15 diagnostic figures per animal plus 3 combined
+cross-animal outputs</li>
+<li>Reports R², Adjusted R², RMSE, AIC, BIC, and Durbin-Watson for every
+model</li>
+<li>Flexible selection of any subset of models or animals to
+analyse</li>
+</ul>
+<hr />
+</div>
+<div id="installation" class="section level2">
+<h2>Installation</h2>
+<p>Install the package from CRAN:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;LactCurveModels&quot;</span>)</span></code></pre></div>
+<p>Or install the development version from GitHub:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># install.packages(&quot;devtools&quot;)</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;venkatesanraja/LactCurveModels&quot;</span>)</span></code></pre></div>
+<p>Load the package:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">library</span>(LactCurveModels)</span></code></pre></div>
+<hr />
+</div>
+<div id="input-data-format" class="section level2">
+<h2>Input Data Format</h2>
+<p>Your input CSV file must contain exactly <strong>three
+columns</strong> in any column order:</p>
+<table>
+<colgroup>
+<col width="18%" />
+<col width="14%" />
+<col width="67%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>animal_id</code></td>
+<td>character</td>
+<td>Unique identifier for each animal</td>
+</tr>
+<tr class="even">
+<td><code>dim</code></td>
+<td>integer</td>
+<td>Days-in-milk time index (typically 1 to 20)</td>
+</tr>
+<tr class="odd">
+<td><code>dmy</code></td>
+<td>numeric</td>
+<td>Daily milk yield in kg/day</td>
+</tr>
+</tbody>
+</table>
+<p>A typical CSV file looks like this:</p>
+<pre><code>animal_id,dim,dmy
+Animal_A,1,9.3
+Animal_A,2,9.9
+Animal_A,3,10.2
+...
+Animal_B,1,8.1
+Animal_B,2,8.7
+...</code></pre>
+<blockquote>
+<p><strong>Note:</strong> The <code>dim</code> column represents a
+fortnightly time index across the lactation period. Each record
+corresponds to one fortnightly observation of daily milk yield for a
+given animal.</p>
+</blockquote>
+<hr />
+</div>
+<div id="basic-usage" class="section level2">
+<h2>Basic Usage</h2>
+<div id="analyse-all-animals-with-all-20-models" class="section level3">
+<h3>Analyse All Animals with All 20 Models</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">run_lactation_analysis</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="at">input_csv_path =</span> <span class="st">&quot;path/to/your/data.csv&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>)</span></code></pre></div>
+<p>By default, all animals in the CSV are analysed using all 20 models,
+and outputs are saved to a folder named <code>lactation_results</code>
+in the current working directory.</p>
+</div>
+<div id="specify-a-custom-output-folder" class="section level3">
+<h3>Specify a Custom Output Folder</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">run_lactation_analysis</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="at">input_csv_path =</span> <span class="st">&quot;path/to/your/data.csv&quot;</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">out_dir        =</span> <span class="st">&quot;D:/my_results/lactation_analysis&quot;</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>)</span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="selecting-specific-models" class="section level2">
+<h2>Selecting Specific Models</h2>
+<p>Use the <code>selected_models</code> argument to fit only a subset of
+the 20 available models. This is useful when you already know which
+model families are most appropriate for your data, or when you want
+faster processing.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">run_lactation_analysis</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="at">input_csv_path  =</span> <span class="st">&quot;path/to/your/data.csv&quot;</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">selected_models =</span> <span class="fu">c</span>(<span class="st">&quot;Wood_1967&quot;</span>, <span class="st">&quot;Wilmink_k005&quot;</span>, <span class="st">&quot;Ali_Schaeffer&quot;</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>                      <span class="st">&quot;Pollott_Multiplicative&quot;</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>)</span></code></pre></div>
+<div id="all-20-available-model-names" class="section level3">
+<h3>All 20 Available Model Names</h3>
+<p>The full list of valid model name strings is given below, grouped by
+mathematical family:</p>
+<table>
+<colgroup>
+<col width="27%" />
+<col width="32%" />
+<col width="40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Model Name String</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Brody / Exponential</td>
+<td><code>Brody_1923</code></td>
+<td>Brody, 1923</td>
+</tr>
+<tr class="even">
+<td>Brody / Exponential</td>
+<td><code>Brody_1924</code></td>
+<td>Brody, 1924</td>
+</tr>
+<tr class="odd">
+<td>Brody / Exponential</td>
+<td><code>Parabolic_Exp_Sikka</code></td>
+<td>Sikka, 1950</td>
+</tr>
+<tr class="even">
+<td>Brody / Exponential</td>
+<td><code>Papajcsik_Bodero1</code></td>
+<td>Papajcsik &amp; Bodero, 1988</td>
+</tr>
+<tr class="odd">
+<td>Brody / Exponential</td>
+<td><code>Papajcsik_Bodero3</code></td>
+<td>Papajcsik &amp; Bodero, 1988</td>
+</tr>
+<tr class="even">
+<td>Wood / Gamma-type</td>
+<td><code>Wood_1967</code></td>
+<td>Wood, 1967</td>
+</tr>
+<tr class="odd">
+<td>Wood / Gamma-type</td>
+<td><code>Wood_Dhanoa</code></td>
+<td>Dhanoa, 1981</td>
+</tr>
+<tr class="even">
+<td>Wood / Gamma-type</td>
+<td><code>Cappio_Borlino</code></td>
+<td>Cappio-Borlino et al., 1995</td>
+</tr>
+<tr class="odd">
+<td>Wood / Gamma-type</td>
+<td><code>Papajcsik_Bodero2</code></td>
+<td>Papajcsik &amp; Bodero, 1988</td>
+</tr>
+<tr class="even">
+<td>Wood / Gamma-type</td>
+<td><code>Pollott_Multiplicative</code></td>
+<td>Pollott, 2000</td>
+</tr>
+<tr class="odd">
+<td>Polynomial / Linear</td>
+<td><code>Cobby_LeDu</code></td>
+<td>Cobby &amp; Le Du, 1978</td>
+</tr>
+<tr class="even">
+<td>Polynomial / Linear</td>
+<td><code>Quadratic_Dave</code></td>
+<td>Dave, 1971</td>
+</tr>
+<tr class="odd">
+<td>Polynomial / Linear</td>
+<td><code>Mixed_Log_GS</code></td>
+<td>Guo &amp; Swalve, 1995</td>
+</tr>
+<tr class="even">
+<td>Polynomial / Linear</td>
+<td><code>Khandekar</code></td>
+<td>Khandekar, 1993</td>
+</tr>
+<tr class="odd">
+<td>Polynomial / Linear</td>
+<td><code>Inverse_Poly_Nelder</code></td>
+<td>Nelder, 1966</td>
+</tr>
+<tr class="even">
+<td>Wilmink / Log-exp</td>
+<td><code>Wilmink_k005</code></td>
+<td>Wilmink, 1987</td>
+</tr>
+<tr class="odd">
+<td>Wilmink / Log-exp</td>
+<td><code>Wilmink_k_estimated</code></td>
+<td>Wilmink, 1987</td>
+</tr>
+<tr class="even">
+<td>Wilmink / Log-exp</td>
+<td><code>Ali_Schaeffer</code></td>
+<td>Ali &amp; Schaeffer, 1987</td>
+</tr>
+<tr class="odd">
+<td>Wilmink / Log-exp</td>
+<td><code>Log_Quadratic_Adediran</code></td>
+<td>Adediran et al., 2012</td>
+</tr>
+<tr class="even">
+<td>Wilmink / Log-exp</td>
+<td><code>Morant_Gnanasakthy</code></td>
+<td>Morant &amp; Gnanasakthy, 1989</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div id="selecting-specific-animals" class="section level2">
+<h2>Selecting Specific Animals</h2>
+<p>Use the <code>selected_animals</code> argument to analyse only a
+subset of the animals present in the CSV file. Animal IDs must match the
+values in the <code>animal_id</code> column exactly.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">run_lactation_analysis</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="at">input_csv_path   =</span> <span class="st">&quot;path/to/your/data.csv&quot;</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">selected_animals =</span> <span class="fu">c</span>(<span class="st">&quot;Animal_A&quot;</span>, <span class="st">&quot;Animal_C&quot;</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>)</span></code></pre></div>
+<hr />
+</div>
+<div id="combined-selection-of-models-and-animals" class="section level2">
+<h2>Combined Selection of Models and Animals</h2>
+<p>All four arguments can be used together:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">run_lactation_analysis</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="at">input_csv_path   =</span> <span class="st">&quot;path/to/your/data.csv&quot;</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="at">selected_models  =</span> <span class="fu">c</span>(<span class="st">&quot;Wood_1967&quot;</span>, <span class="st">&quot;Wilmink_k005&quot;</span>, <span class="st">&quot;Ali_Schaeffer&quot;</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="at">selected_animals =</span> <span class="fu">c</span>(<span class="st">&quot;Animal_A&quot;</span>, <span class="st">&quot;Animal_B&quot;</span>),</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="at">out_dir          =</span> <span class="st">&quot;D:/results&quot;</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>)</span></code></pre></div>
+<hr />
+</div>
+<div id="understanding-the-outputs" class="section level2">
+<h2>Understanding the Outputs</h2>
+<div id="per-animal-outputs" class="section level3">
+<h3>Per-Animal Outputs</h3>
+<p>For each successfully processed animal, a sub-folder named after the
+animal ID is created inside <code>out_dir</code>. It contains the
+following files:</p>
+<div id="csv-tables" class="section level4">
+<h4>CSV Tables</h4>
+<table>
+<colgroup>
+<col width="46%" />
+<col width="53%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AnimalID_parameter_estimates.csv</code></td>
+<td>Fitted parameters and standard errors</td>
+</tr>
+<tr class="even">
+<td><code>AnimalID_summary_metrics.csv</code></td>
+<td>R², Adj. R², AIC, BIC, RMSE, Durbin-Watson</td>
+</tr>
+<tr class="odd">
+<td><code>AnimalID_actual_and_predicted_values.csv</code></td>
+<td>Observed vs predicted milk yield at each DIM</td>
+</tr>
+<tr class="even">
+<td><code>AnimalID_residuals.csv</code></td>
+<td>Residuals at each time point for all models</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="diagnostic-figures-15-png-files" class="section level4">
+<h4>Diagnostic Figures (15 PNG files)</h4>
+<table>
+<colgroup>
+<col width="11%" />
+<col width="88%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Figure</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fig01</td>
+<td>All 20 fitted curves overlaid on observed data</td>
+</tr>
+<tr class="even">
+<td>Fig02</td>
+<td>Four-panel ranked model fits (best to worst R²)</td>
+</tr>
+<tr class="odd">
+<td>Fig03</td>
+<td>Best 3 vs Worst 3 models side by side</td>
+</tr>
+<tr class="even">
+<td>Fig04</td>
+<td>Models grouped and coloured by mathematical family</td>
+</tr>
+<tr class="odd">
+<td>Fig05</td>
+<td>Residual diagnostics for top 4 models (4 sub-panels each)</td>
+</tr>
+<tr class="even">
+<td>Fig06</td>
+<td>Residual bubble chart across all models and time points</td>
+</tr>
+<tr class="odd">
+<td>Fig07</td>
+<td>R² and Adjusted R² bar chart for all models</td>
+</tr>
+<tr class="even">
+<td>Fig08</td>
+<td>RMSE bar chart for all models</td>
+</tr>
+<tr class="odd">
+<td>Fig09</td>
+<td>AIC and BIC bar chart for all models</td>
+</tr>
+<tr class="even">
+<td>Fig10</td>
+<td>Durbin-Watson statistic bar chart for all models</td>
+</tr>
+<tr class="odd">
+<td>Fig11</td>
+<td>R² vs RMSE performance bubble chart coloured by model family</td>
+</tr>
+<tr class="even">
+<td>Fig12</td>
+<td>Multi-metric ranking dot-plot (6 metrics simultaneously)</td>
+</tr>
+<tr class="odd">
+<td>Fig13</td>
+<td>Predicted vs actual scatter plots (one panel per model)</td>
+</tr>
+<tr class="even">
+<td>Fig14</td>
+<td>Pearson correlation heatmap of model predictions</td>
+</tr>
+<tr class="odd">
+<td>Fig15</td>
+<td>Predicted peak yield and time-to-peak bar charts</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="combined-cross-animal-outputs" class="section level3">
+<h3>Combined Cross-Animal Outputs</h3>
+<p>When more than one animal is analysed, the following combined outputs
+are saved directly in <code>out_dir</code>:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="49%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File / Figure</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>COMBINED_summary_metrics_all_animals.csv</code></td>
+<td>All metrics for all animals and models</td>
+</tr>
+<tr class="even">
+<td><code>COMBINED_parameter_estimates_all_animals.csv</code></td>
+<td>All parameter estimates across all animals</td>
+</tr>
+<tr class="odd">
+<td><code>COMBINED_best_model_per_animal.csv</code></td>
+<td>Best fitting model per animal with key metrics</td>
+</tr>
+<tr class="even">
+<td><code>COMBINED_Fig_R2_CrossAnimal.png</code></td>
+<td>Grouped bar chart comparing R² across animals</td>
+</tr>
+<tr class="odd">
+<td><code>COMBINED_Fig_RMSE_CrossAnimal.png</code></td>
+<td>Grouped bar chart comparing RMSE across animals</td>
+</tr>
+<tr class="even">
+<td><code>COMBINED_Fig_BestModel_Overlay.png</code></td>
+<td>Best-fit curve overlay for all animals</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+</div>
+<div id="accessing-results-in-r" class="section level2">
+<h2>Accessing Results in R</h2>
+<p>The function returns a named list (one element per animal) which can
+be accessed directly in R:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># View goodness-of-fit metrics for Animal_A</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>results[[<span class="st">&quot;Animal_A&quot;</span>]]<span class="sc">$</span>metrics_df</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co"># View parameter estimates for Animal_A</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>results[[<span class="st">&quot;Animal_A&quot;</span>]]<span class="sc">$</span>param_table</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co"># Access the fitted nls object for Wood (1967) model</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>results[[<span class="st">&quot;Animal_A&quot;</span>]]<span class="sc">$</span>model_fits[[<span class="st">&quot;Wood_1967&quot;</span>]]<span class="sc">$</span>model</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co"># View model coefficients</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="fu">coef</span>(results[[<span class="st">&quot;Animal_A&quot;</span>]]<span class="sc">$</span>model_fits[[<span class="st">&quot;Wood_1967&quot;</span>]]<span class="sc">$</span>model)</span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co"># View individual metrics</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>results[[<span class="st">&quot;Animal_A&quot;</span>]]<span class="sc">$</span>model_fits[[<span class="st">&quot;Wood_1967&quot;</span>]]<span class="sc">$</span>metrics</span></code></pre></div>
+<hr />
+</div>
+<div id="using-fit_lactation_models-directly" class="section level2">
+<h2>Using fit_lactation_models() Directly</h2>
+<p>For advanced users, the lower-level function
+<code>fit_lactation_models()</code> fits models to a single animal’s
+pre-formatted data frame:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="co"># Build a data frame for one animal</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>animal_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="fl">9.3</span>, <span class="fl">9.9</span>, <span class="fl">10.2</span>, <span class="fl">10.4</span>, <span class="fl">10.3</span>, <span class="fl">10.1</span>, <span class="fl">9.9</span>, <span class="fl">9.6</span>, <span class="fl">9.3</span>, <span class="fl">9.0</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>        <span class="fl">8.7</span>, <span class="fl">8.4</span>, <span class="fl">8.1</span>, <span class="fl">7.8</span>, <span class="fl">7.5</span>, <span class="fl">7.2</span>, <span class="fl">6.9</span>, <span class="fl">6.6</span>, <span class="fl">6.3</span>, <span class="fl">6.0</span>),</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  <span class="at">z =</span> (<span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>) <span class="sc">/</span> <span class="dv">365</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>)</span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co"># Fit all 20 models</span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a>fits <span class="ot">&lt;-</span> <span class="fu">fit_lactation_models</span>(animal_df)</span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co"># Fit selected models only</span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a>fits <span class="ot">&lt;-</span> <span class="fu">fit_lactation_models</span>(</span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a>  animal_df,</span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a>  <span class="at">selected_models =</span> <span class="fu">c</span>(<span class="st">&quot;Wood_1967&quot;</span>, <span class="st">&quot;Wilmink_k005&quot;</span>, <span class="st">&quot;Ali_Schaeffer&quot;</span>)</span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a>)</span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a><span class="co"># Access results</span></span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a>fits[[<span class="st">&quot;Wood_1967&quot;</span>]]<span class="sc">$</span>metrics</span>
+<span id="cb11-20"><a href="#cb11-20" tabindex="-1"></a>fits[[<span class="st">&quot;Wood_1967&quot;</span>]]<span class="sc">$</span>predictions</span>
+<span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a><span class="fu">coef</span>(fits[[<span class="st">&quot;Wood_1967&quot;</span>]]<span class="sc">$</span>model)</span></code></pre></div>
+<p>The data frame passed to <code>fit_lactation_models()</code> must
+contain:</p>
+<table>
+<colgroup>
+<col width="12%" />
+<col width="87%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x</code></td>
+<td>Integer time index (days-in-milk, e.g. 1 to 20)</td>
+</tr>
+<tr class="even">
+<td><code>y</code></td>
+<td>Numeric daily milk yield in kg/day</td>
+</tr>
+<tr class="odd">
+<td><code>z</code></td>
+<td>Numeric, equal to <code>x / 365</code> (required by
+Morant-Gnanasakthy model)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+<div id="goodness-of-fit-metrics" class="section level2">
+<h2>Goodness-of-Fit Metrics</h2>
+<p>The following metrics are computed for every successfully fitted
+model:</p>
+<table>
+<colgroup>
+<col width="19%" />
+<col width="80%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R²</td>
+<td>Coefficient of determination</td>
+</tr>
+<tr class="even">
+<td>Adjusted R²</td>
+<td>R² penalised for the number of parameters</td>
+</tr>
+<tr class="odd">
+<td>RMSE</td>
+<td>Root mean square error (kg/day)</td>
+</tr>
+<tr class="even">
+<td>AIC</td>
+<td>Akaike information criterion — lower is better</td>
+</tr>
+<tr class="odd">
+<td>BIC</td>
+<td>Bayesian information criterion — lower is better</td>
+</tr>
+<tr class="even">
+<td>Durbin-Watson</td>
+<td>Test statistic for autocorrelation in residuals (ideal value =
+2)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+<div id="citation" class="section level2">
+<h2>Citation</h2>
+<p>If you use LactCurveModels in your research, please cite it as:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;LactCurveModels&quot;</span>)</span></code></pre></div>
+<blockquote>
+<p>Raja TV, Lalremruati PC, Priyadharshini P, Nidhishree NS, Gurjar D,
+Alex R, Vohra V (2025). <em>LactCurveModels: Lactation Curve Model
+Fitting for Dairy Animals</em>. R package version 0.1.0. <a href="https://cran.r-project.org/package=LactCurveModels" class="uri">https://cran.r-project.org/package=LactCurveModels</a></p>
+</blockquote>
+<hr />
+</div>
+<div id="getting-help" class="section level2">
+<h2>Getting Help</h2>
+<ul>
+<li>Use <code>?run_lactation_analysis</code> and
+<code>?fit_lactation_models</code> for function-level help</li>
+<li>Report bugs at: <a href="https://github.com/venkatesanraja/LactCurveModels/issues" class="uri">https://github.com/venkatesanraja/LactCurveModels/issues</a></li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
